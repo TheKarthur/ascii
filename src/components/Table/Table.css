@@ -1,0 +1,44 @@
+body {
+    background-color: #121212; /* Fundo escuro */
+    color: #ffffff; /* Texto claro */
+    font-family: Arial, sans-serif;
+}
+
+.ascii-table {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, auto)); /* Ajusta a largura das colunas com base no conteúdo */
+    gap: 10px; /* Espaçamento entre linhas e colunas */
+    grid-column-gap: 20px; /* Aumenta o espaço entre as colunas */
+    padding: 20px;
+    background-color: #1e1e1e; /* Fundo escuro para a tabela */
+    border: 1px solid #333; /* Borda mais escura */
+    border-radius: 8px;
+}
+
+.ascii-cell {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+    background-color: #2a2a2a; /* Fundo escuro para as células */
+    border: 1px solid #444; /* Borda mais escura para as células */
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: monospace;
+    text-align: center;
+    color: #ffffff; /* Texto claro */
+    white-space: nowrap; /* Impede a quebra de linha */
+    min-width: fit-content; /* Ajusta o tamanho mínimo com base no conteúdo */
+}
+
+.ascii-cell:hover {
+    background-color: #3a3a3a; /* Destaque ao passar o mouse */
+    border-color: #555;
+    cursor: pointer;
+}
+
+.ascii-cell.highlight {
+    background-color: #f39c12; /* Cor de destaque */
+    color: black;
+  }
+  
