@@ -1,3 +1,13 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+body {
+    background-color: #121212; /* Fundo escuro */
+    color: #ffffff; /* Texto claro */
+    font-family: Arial, sans-serif;
+}
+
+.topBar {
+    background-color: #121212;
+}
