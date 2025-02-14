@@ -2,15 +2,12 @@ import React, { useEffect, useRef, useState } from "react";
 import "./Table.css";
 
 const Table = ({ data, highlighted }) => {
-  const refs = useRef([]); // Array para armazenar as referências às células
-  const [previousHighlight, setPreviousHighlight] = useState(null); // Armazena o último valor destacado
-  const [changed, setChanged] = useState(false); // Controle de mudança
+  const refs = useRef([]);
+  const [previousHighlight, setPreviousHighlight] = useState(null);
 
   useEffect(() => {
     if (highlighted !== previousHighlight) {
-      // Se o destaque mudou
-      setChanged(true); // Marca como alterado
-      setPreviousHighlight(highlighted); // Atualiza o valor anterior
+      setPreviousHighlight(highlighted);
       const index = data.indexOf(highlighted);
       if (index !== -1 && refs.current[index]) {
         refs.current[index].scrollIntoView({
@@ -18,9 +15,6 @@ const Table = ({ data, highlighted }) => {
           block: "center",
         });
       }
-    } else {
-      // Se o destaque não mudou
-      setChanged(false);
     }
   }, [highlighted, previousHighlight, data]);
 
@@ -29,10 +23,13 @@ const Table = ({ data, highlighted }) => {
       {data.map((char, index) => (
         <div
           key={index}
-          ref={(el) => (refs.current[index] = el)} // Armazena a referência do elemento
+          ref={(el) => (refs.current[index] = el)}
           className={`ascii-cell ${highlighted === char ? "highlight" : ""}`}
         >
-          {`${index} - ${char}`}
+          <div className="cell-content">
+            <div className="char-code">{index}</div>
+            <div className="char-display">{char}</div>
+          </div>
         </div>
       ))}
     </div>

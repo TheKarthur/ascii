@@ -1,59 +1,71 @@
 .ascii-table {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(100px, auto)); /* Ajusta a largura das colunas com base no conteúdo */
-    gap: 10px; /* Espaçamento entre linhas e colunas */
-    grid-column-gap: 20px; /* Aumenta o espaço entre as colunas */
-    padding: 20px;
-    background-color: #1e1e1e; /* Fundo escuro para a tabela */
-    border: 1px solid #333; /* Borda mais escura */
-    border-radius: 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+  gap: 8px;
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .ascii-cell {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 10px;
-    background-color: #2a2a2a; /* Fundo escuro para as células */
-    border: 1px solid #444; /* Borda mais escura para as células */
-    border-radius: 4px;
-    font-size: 14px;
-    font-family: monospace;
-    text-align: center;
-    color: #ffffff; /* Texto claro */
-    white-space: nowrap; /* Impede a quebra de linha */
-    min-width: fit-content; /* Ajusta o tamanho mínimo com base no conteúdo */
-}
-
-.ascii-cell:hover {
-    background-color: #3a3a3a; /* Destaque ao passar o mouse */
-    border-color: #555;
-    cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+  background-color: #2d2d2d;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  color: #ffffff;
+  transition: all 0.3s ease;
+  min-height: 80px;
+  position: relative;
 }
 
 .ascii-cell.highlight {
-    background-color: #f39c12; /* Cor de destaque */
-    color: black;
-    transform: scale(1.2);
-  }
-  
-/* Personalizando a rolagem de forma mais detalhada */
+  background-color: #ffd700;
+  border-color: #ff9900;
+  box-shadow: 0 0 12px rgba(255, 165, 0, 0.4);
+  color: #000;
+  z-index: 1;
+  transform: scale(1.05);
+}
+
+.cell-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.char-code {
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.char-display {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.shake-animation {
+  animation: shake 0.3s ease-in-out;
+}
+
 .scrollbar-thin::-webkit-scrollbar {
-    width: 0px; /* Largura da barra de rolagem */
-  }
-  
-  .scrollbar-thumb {
-    background-color: #6b7280; /* Cor do "thumb" (parte móvel da rolagem) */
-    border-radius: 10px;
-  }
-  
-  .scrollbar-track {
-    background: #f3f4f6; /* Cor da trilha */
-    border-radius: 10px;
-  }
-  
-  .scrollbar-thumb:hover {
-    background-color: #4b5563; /* Cor ao passar o mouse */
-  }
-  
-  
+  width: 6px;
+}
+
+.scrollbar-thumb {
+  background-color: #4a4a4a;
+  border-radius: 3px;
+}
+
+.scrollbar-track {
+  background: #2d2d2d;
+}
