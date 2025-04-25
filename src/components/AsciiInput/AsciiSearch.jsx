@@ -60,10 +60,10 @@ const AsciiSearch = ({
       {searchResults.length > 0 && (
         <div className="absolute z-30 mt-1 w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg max-h-60 overflow-y-auto">
           <ul className="py-1">
-            {searchResults.map((char, index) => (
+            {searchResults.map(({ char, index }) => (
               <li 
                 key={index}
-                onClick={() => handleHighlight(char)}
+                onClick={() => handleHighlight({ char, index })}
                 className="
                   px-3 py-2 flex justify-between items-center
                   hover:bg-gray-700 cursor-pointer
@@ -71,7 +71,7 @@ const AsciiSearch = ({
               >
                 <span className="text-sm">{char}</span>
                 <span className="text-xs text-gray-400">
-                  Código: {char === ' ' ? '32 (espaço)' : char.charCodeAt(0)}
+                  Código: {index} {char === ' ' ? '(espaço)' : ''}
                 </span>
               </li>
             ))}

@@ -55,29 +55,31 @@ export const useAsciiTable = (asciiArray) => {
       setSearchResults([]);
       return;
     }
-    
-    const results = asciiArray.filter((char, index) => {
-      // Busca por código ASCII
-      if (!isNaN(term) && index === parseInt(term)) {
-        return true;
-      }
-      
-      // Busca por caractere
-      if (char.toLowerCase().includes(term.toLowerCase())) {
-        return true;
-      }
-      
-      return false;
-    });
-    
+
+    const results = asciiArray
+      .map((char) => ({ char, index: charIndexMap[char] })) // Usa o índice do charIndexMap
+      .filter(({ char, index }) => {
+        // Busca por código ASCII
+        if (!isNaN(term) && index === parseInt(term)) {
+          return true;
+        }
+
+        // Busca por caractere
+        if (char.toLowerCase().includes(term.toLowerCase())) {
+          return true;
+        }
+
+        return false;
+      });
+
     setSearchResults(results);
-    
+
     // Se encontrou resultados, destaca o primeiro
     if (results.length > 0) {
-      setHighlighted(results[0]);
+      setHighlighted(results[0].char);
       setScrollByHandleChange(true);
     }
-  }, [asciiArray]);
+  }, [asciiArray, charIndexMap]);
 
   // Efeito para realizar a busca quando o termo muda
   useEffect(() => {
@@ -106,7 +108,7 @@ export const useAsciiTable = (asciiArray) => {
       event.preventDefault();
       const char = keyMap[key];
       setInputValue(char);
-      handleHighlight(char);
+      handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
       return;
     }
 
@@ -117,7 +119,7 @@ export const useAsciiTable = (asciiArray) => {
         const char = event.shiftKey ? mapping.shift : mapping.normal;
         if (char) {
           setInputValue(char);
-          handleHighlight(char);
+          handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
         }
       }
     }
@@ -131,7 +133,7 @@ export const useAsciiTable = (asciiArray) => {
     const value = event.target.value;
     const char = value.slice(-1);
     setInputValue(char);
-    handleHighlight(char);
+    handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
   };
 
   /**
@@ -144,7 +146,7 @@ export const useAsciiTable = (asciiArray) => {
     if (pasted.length > 0) {
       const char = pasted[0];
       setInputValue(char);
-      handleHighlight(char);
+      handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
     }
   };
 
@@ -159,10 +161,9 @@ export const useAsciiTable = (asciiArray) => {
 
   /**
    * Destaca um caractere na tabela
-   * @param {string} char - Caractere a ser destacado
+   * @param {Object} charObject - Objeto contendo o caractere e seu índice
    */
-  const handleHighlight = (char) => {
-    const index = charIndexMap[char];
+  const handleHighlight = ({ char, index }) => {
     if (index !== undefined) {
       setHighlighted(asciiArray[index]);
       setScrollByHandleChange(true);
@@ -208,14 +209,15 @@ export const useAsciiTable = (asciiArray) => {
     invalidChar,
     searchTerm,
     searchResults,
-    asciiInputRef,
+    asciiInputRef,  
     handleKeyDown,
     handleChange,
     handlePaste,
     handleClear,
     handleScroll,
     handleSearchChange,
-    handleSearchClear
+    handleSearchClear,
+    handleHighlight
   };
 };
 
