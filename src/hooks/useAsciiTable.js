@@ -7,7 +7,10 @@ import { useState, useEffect, useRef, useCallback } from 'react';
  */
 export const useAsciiTable = (asciiArray) => {
   const [inputValue, setInputValue] = useState("");
-  const [highlighted, setHighlighted] = useState(null);
+  const [highlighted, setHighlighted] = useState({
+    asciiInput: null,
+    asciiSearch: null
+  });
   const [showTopBar, setShowTopBar] = useState(true);
   const [invalidChar, setInvalidChar] = useState(false);
   const [scrollByHandleChange, setScrollByHandleChange] = useState(false);
@@ -76,10 +79,13 @@ export const useAsciiTable = (asciiArray) => {
 
     // Se encontrou resultados, destaca o primeiro
     if (results.length > 0) {
-      setHighlighted(results[0].char);
+      setHighlighted({
+        asciiInput: highlighted.asciiInput,  // Mantenha o valor atual de asciiInput
+        asciiSearch: results[0].char        // Atualize asciiSearch
+      });
       setScrollByHandleChange(true);
     }
-  }, [asciiArray, charIndexMap]);
+  }, [asciiArray, charIndexMap, highlighted.asciiInput]);
 
   // Efeito para realizar a busca quando o termo muda
   useEffect(() => {
@@ -99,7 +105,10 @@ export const useAsciiTable = (asciiArray) => {
     
     if (key === 'Backspace' && inputValue === '') {
       event.preventDefault();
-      setHighlighted('(bs)');
+      setHighlighted({
+        asciiInput: '(bs)',
+        asciiSearch: highlighted.asciiSearch
+      });
       setScrollByHandleChange(true);
       return;
     }
@@ -108,7 +117,7 @@ export const useAsciiTable = (asciiArray) => {
       event.preventDefault();
       const char = keyMap[key];
       setInputValue(char);
-      handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
+      handleHighlight({ char, index: charIndexMap[char], source: 'input' });
       return;
     }
 
@@ -119,7 +128,7 @@ export const useAsciiTable = (asciiArray) => {
         const char = event.shiftKey ? mapping.shift : mapping.normal;
         if (char) {
           setInputValue(char);
-          handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
+          handleHighlight({ char, index: charIndexMap[char], source: 'input' });
         }
       }
     }
@@ -133,7 +142,7 @@ export const useAsciiTable = (asciiArray) => {
     const value = event.target.value;
     const char = value.slice(-1);
     setInputValue(char);
-    handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
+    handleHighlight({ char, index: charIndexMap[char], source: 'input' });
   };
 
   /**
@@ -146,7 +155,7 @@ export const useAsciiTable = (asciiArray) => {
     if (pasted.length > 0) {
       const char = pasted[0];
       setInputValue(char);
-      handleHighlight({ char, index: charIndexMap[char] }); // Passando o objeto
+      handleHighlight({ char, index: charIndexMap[char], source: 'input' });
     }
   };
 
@@ -155,7 +164,10 @@ export const useAsciiTable = (asciiArray) => {
    */
   const handleClear = () => {
     setInputValue("");
-    setHighlighted(null);
+    setHighlighted({
+      asciiInput: null,
+      asciiSearch: null
+    });
     asciiInputRef.current?.focus();
   };
 
@@ -163,13 +175,19 @@ export const useAsciiTable = (asciiArray) => {
    * Destaca um caractere na tabela
    * @param {Object} charObject - Objeto contendo o caractere e seu índice
    */
-  const handleHighlight = ({ char, index }) => {
-    if (index !== undefined) {
-      setHighlighted(asciiArray[index]);
-      setScrollByHandleChange(true);
-    } else if (char) {
-      setInvalidChar(true);
-      setTimeout(() => setInvalidChar(false), 1000);
+  const handleHighlight = ({ char, index, source }) => {
+    if (source === 'input' && index !== undefined) {
+      setHighlighted(prevState => ({
+        ...prevState,
+        asciiInput: asciiArray[index] // Atualiza asciiInput com o caractere correspondente
+      }));
+    }
+
+    if (source === 'search' && index !== undefined) {
+      setHighlighted(prevState => ({
+        ...prevState,
+        asciiSearch: asciiArray[index] // Atualiza asciiSearch com o caractere correspondente
+      }));
     }
   };
 

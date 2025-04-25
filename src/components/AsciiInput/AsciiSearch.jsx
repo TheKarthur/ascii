@@ -8,7 +8,8 @@ const AsciiSearch = ({
   searchResults, 
   handleSearchChange, 
   handleSearchClear,
-  handleHighlight
+  handleHighlight,
+  highlighted
 }) => {
   return (
     <div className="relative w-72 mt-2">
@@ -63,15 +64,17 @@ const AsciiSearch = ({
             {searchResults.map(({ char, index }) => (
               <li 
                 key={index}
-                onClick={() => handleHighlight({ char, index })}
-                className="
+                onClick={() => handleHighlight({ char, index, source: 'search' })}
+                className={`
                   px-3 py-2 flex justify-between items-center
                   hover:bg-gray-700 cursor-pointer
-                "
+                  ${handleHighlight.asciiSearch === char ? 'bg-blue-600' : ''}
+                  
+                `}
               >
                 <span className="text-sm">{char}</span>
                 <span className="text-xs text-gray-400">
-                  Código: {index} {char === ' ' ? '(espaço)' : ''}
+                  Código: {index}
                 </span>
               </li>
             ))}
