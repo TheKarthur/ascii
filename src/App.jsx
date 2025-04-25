@@ -24,7 +24,8 @@ function App() {
     handleScroll,
     handleSearchChange,
     handleSearchClear,
-    handleHighlight
+    handleHighlight,
+    handleSearchTerm
   } = useAsciiTable(array_ascii);
 
   return (
@@ -63,6 +64,7 @@ function App() {
             handleSearchChange={handleSearchChange}
             handleSearchClear={handleSearchClear}
             handleHighlight={handleHighlight}
+            handleSearchTerm={handleSearchTerm}
           />
         </div>
       </div>

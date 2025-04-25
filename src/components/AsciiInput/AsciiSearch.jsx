@@ -9,7 +9,8 @@ const AsciiSearch = ({
   handleSearchChange, 
   handleSearchClear,
   handleHighlight,
-  highlighted
+  highlighted,
+  handleSearchTerm
 }) => {
   return (
     <div className="relative w-72 mt-2">
@@ -64,12 +65,11 @@ const AsciiSearch = ({
             {searchResults.map(({ char, index }) => (
               <li 
                 key={index}
-                onClick={() => handleHighlight({ char, index, source: 'search' })}
+                onClick={() => handleSearchTerm(index)}
                 className={`
                   px-3 py-2 flex justify-between items-center
                   hover:bg-gray-700 cursor-pointer
                   ${handleHighlight.asciiSearch === char ? 'bg-blue-600' : ''}
-                  
                 `}
               >
                 <span className="text-sm">{char}</span>

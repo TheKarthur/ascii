@@ -191,6 +191,12 @@ export const useAsciiTable = (asciiArray) => {
     }
   };
 
+  const handleSearchTerm = (termIndex) => {
+    const char = asciiArray[termIndex];
+    setSearchTerm(termIndex);
+    handleHighlight({ char, index: termIndex, source: 'search' });
+  }
+
   /**
    * Manipula o evento de rolagem
    * @param {Event} event - Evento de rolagem
@@ -218,6 +224,7 @@ export const useAsciiTable = (asciiArray) => {
   const handleSearchClear = () => {
     setSearchTerm("");
     setSearchResults([]);
+    handleHighlight({index: -1, source: 'search' });
   };
 
   return {
@@ -235,7 +242,8 @@ export const useAsciiTable = (asciiArray) => {
     handleScroll,
     handleSearchChange,
     handleSearchClear,
-    handleHighlight
+    handleHighlight,
+    handleSearchTerm
   };
 };
 
