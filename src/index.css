@@ -2,12 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
-body {
-    background-color: #121212; /* Fundo escuro */
-    color: #ffffff; /* Texto claro */
-    font-family: Arial, sans-serif;
+@layer base {
+  body {
+    @apply bg-gray-900 text-white font-sans;
+  }
 }
 
-.topBar {
-    background-color: #121212;
+@layer components {
+  .topBar {
+    @apply bg-gray-800/95 backdrop-blur-sm;
+  }
+}
+
+@layer utilities {
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+  }
+  
+  .animate-shake {
+    animation: shake 0.3s ease-in-out;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar {
+    @apply w-1.5;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    @apply bg-gray-600 rounded-full;
+  }
+  
+  .scrollbar-thin::-webkit-scrollbar-track {
+    @apply bg-gray-800;
+  }
 }

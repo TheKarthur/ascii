@@ -1,10 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
-import "./Table.css";
+import React, { useEffect, useRef, useState } from 'react';
+import AsciiCell from '../AsciiCell/AsciiCell';
 
-const Table = ({ data, highlighted }) => {
+/**
+ * Componente de tabela ASCII que exibe todos os caracteres
+ */
+const AsciiTable = ({ data, highlighted }) => {
   const refs = useRef([]);
   const [previousHighlight, setPreviousHighlight] = useState(null);
 
+  // Efeito para rolar até o caractere destacado
   useEffect(() => {
     if (highlighted !== previousHighlight) {
       setPreviousHighlight(highlighted);
@@ -19,21 +23,18 @@ const Table = ({ data, highlighted }) => {
   }, [highlighted, previousHighlight, data]);
 
   return (
-    <div className="ascii-table">
+    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 xl:grid-cols-8 gap-2 p-5 max-w-7xl mx-auto">
       {data.map((char, index) => (
-        <div
+        <AsciiCell
           key={index}
           ref={(el) => (refs.current[index] = el)}
-          className={`ascii-cell ${highlighted === char ? "highlight" : ""}`}
-        >
-          <div className="cell-content">
-            <div className="char-code">{index}</div>
-            <div className="char-display">{char}</div>
-          </div>
-        </div>
+          index={index}
+          char={char}
+          isHighlighted={highlighted === char}
+        />
       ))}
     </div>
   );
 };
 
-export default Table;
+export default AsciiTable;

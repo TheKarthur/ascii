@@ -1,0 +1,222 @@
+import { useState, useEffect, useRef, useCallback } from 'react';
+
+/**
+ * Hook personalizado para gerenciar a funcionalidade da tabela ASCII
+ * @param {Array} asciiArray - Array com todos os caracteres ASCII
+ * @returns {Object} - Estado e funções para gerenciar a tabela ASCII
+ */
+export const useAsciiTable = (asciiArray) => {
+  const [inputValue, setInputValue] = useState("");
+  const [highlighted, setHighlighted] = useState(null);
+  const [showTopBar, setShowTopBar] = useState(true);
+  const [invalidChar, setInvalidChar] = useState(false);
+  const [scrollByHandleChange, setScrollByHandleChange] = useState(false);
+  const [searchTerm, setSearchTerm] = useState("");
+  const [searchResults, setSearchResults] = useState([]);
+  const asciiInputRef = useRef(null);
+
+  // Mapeamento de caracteres ASCII para índices para busca rápida
+  const charIndexMap = useRef(asciiArray.reduce((acc, char, index) => {
+    acc[char] = index;
+    return acc;
+  }, {})).current;
+
+  // Mapeamento de teclas especiais
+  const keyMap = useRef({
+    'Backspace': '(bs)',
+    'Enter': '(cr)',
+    'Escape': '(esc)',
+    ' ': '(spc)',
+    'Tab': '(ht)',
+    'Delete': '(del)',
+    'ArrowUp': '(↑)',
+    'ArrowDown': '(↓)',
+    'ArrowLeft': '(←)',
+    'ArrowRight': '(→)'
+  }).current;
+
+  // Mapeamento de teclas mortas
+  const deadKeyMap = useRef({
+    'Backquote': { shift: '~', normal: '`' },
+    'Digit6': { shift: '^' },
+    'Quote': { shift: '´' },
+    'BracketRight': { shift: '}' },
+    'BracketLeft': { shift: '{' }
+  }).current;
+
+  // Foca o input ao montar o componente
+  useEffect(() => {
+    asciiInputRef.current?.focus();
+  }, []);
+
+  // Função de busca memoizada
+  const searchAscii = useCallback((term) => {
+    if (!term.trim()) {
+      setSearchResults([]);
+      return;
+    }
+    
+    const results = asciiArray.filter((char, index) => {
+      // Busca por código ASCII
+      if (!isNaN(term) && index === parseInt(term)) {
+        return true;
+      }
+      
+      // Busca por caractere
+      if (char.toLowerCase().includes(term.toLowerCase())) {
+        return true;
+      }
+      
+      return false;
+    });
+    
+    setSearchResults(results);
+    
+    // Se encontrou resultados, destaca o primeiro
+    if (results.length > 0) {
+      setHighlighted(results[0]);
+      setScrollByHandleChange(true);
+    }
+  }, [asciiArray]);
+
+  // Efeito para realizar a busca quando o termo muda
+  useEffect(() => {
+    const delaySearch = setTimeout(() => {
+      searchAscii(searchTerm);
+    }, 300);
+    
+    return () => clearTimeout(delaySearch);
+  }, [searchTerm, searchAscii]);
+
+  /**
+   * Manipula o evento de tecla pressionada
+   * @param {Event} event - Evento de teclado
+   */
+  const handleKeyDown = (event) => {
+    const key = event.key;
+    
+    if (key === 'Backspace' && inputValue === '') {
+      event.preventDefault();
+      setHighlighted('(bs)');
+      setScrollByHandleChange(true);
+      return;
+    }
+
+    if (keyMap[key]) {
+      event.preventDefault();
+      const char = keyMap[key];
+      setInputValue(char);
+      handleHighlight(char);
+      return;
+    }
+
+    if (key === 'Dead') {
+      event.preventDefault();
+      const mapping = deadKeyMap[event.code];
+      if (mapping) {
+        const char = event.shiftKey ? mapping.shift : mapping.normal;
+        if (char) {
+          setInputValue(char);
+          handleHighlight(char);
+        }
+      }
+    }
+  };
+
+  /**
+   * Manipula a mudança no campo de entrada
+   * @param {Event} event - Evento de mudança
+   */
+  const handleChange = (event) => {
+    const value = event.target.value;
+    const char = value.slice(-1);
+    setInputValue(char);
+    handleHighlight(char);
+  };
+
+  /**
+   * Manipula o evento de colar texto
+   * @param {Event} event - Evento de colar
+   */
+  const handlePaste = (event) => {
+    event.preventDefault();
+    const pasted = event.clipboardData.getData('text/plain');
+    if (pasted.length > 0) {
+      const char = pasted[0];
+      setInputValue(char);
+      handleHighlight(char);
+    }
+  };
+
+  /**
+   * Limpa o campo de entrada e remove o destaque
+   */
+  const handleClear = () => {
+    setInputValue("");
+    setHighlighted(null);
+    asciiInputRef.current?.focus();
+  };
+
+  /**
+   * Destaca um caractere na tabela
+   * @param {string} char - Caractere a ser destacado
+   */
+  const handleHighlight = (char) => {
+    const index = charIndexMap[char];
+    if (index !== undefined) {
+      setHighlighted(asciiArray[index]);
+      setScrollByHandleChange(true);
+    } else if (char) {
+      setInvalidChar(true);
+      setTimeout(() => setInvalidChar(false), 1000);
+    }
+  };
+
+  /**
+   * Manipula o evento de rolagem
+   * @param {Event} event - Evento de rolagem
+   */
+  const handleScroll = (event) => {
+    if (scrollByHandleChange) {
+      setScrollByHandleChange(false);
+      return;
+    }
+    const currentScrollY = event.target.scrollTop;
+    setShowTopBar(currentScrollY < 50);
+  };
+
+  /**
+   * Manipula a mudança no campo de busca
+   * @param {Event} event - Evento de mudança
+   */
+  const handleSearchChange = (event) => {
+    setSearchTerm(event.target.value);
+  };
+
+  /**
+   * Limpa o campo de busca
+   */
+  const handleSearchClear = () => {
+    setSearchTerm("");
+    setSearchResults([]);
+  };
+
+  return {
+    inputValue,
+    highlighted,
+    showTopBar,
+    invalidChar,
+    searchTerm,
+    searchResults,
+    asciiInputRef,
+    handleKeyDown,
+    handleChange,
+    handlePaste,
+    handleClear,
+    handleScroll,
+    handleSearchChange,
+    handleSearchClear
+  };
+};
+
+export default useAsciiTable;
