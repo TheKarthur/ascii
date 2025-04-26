@@ -1,16 +1,16 @@
-import React from 'react';
+import React from "react";
 
 /**
  * Componente de busca para a tabela ASCII
  */
-const AsciiSearch = ({ 
-  searchTerm, 
-  searchResults, 
-  handleSearchChange, 
+const AsciiSearch = ({
+  searchTerm,
+  searchResults,
+  handleSearchChange,
   handleSearchClear,
   handleHighlight,
   highlighted,
-  handleSearchTerm
+  handleSearchTerm,
 }) => {
   return (
     <div className="relative w-72 mt-2">
@@ -29,9 +29,9 @@ const AsciiSearch = ({
           border-gray-500
         "
       />
-      
+
       {/* Botão de limpar busca */}
-      {searchTerm && (
+      {(searchTerm || searchTerm == 0) && (
         <button
           onClick={handleSearchClear}
           className="
@@ -41,41 +41,39 @@ const AsciiSearch = ({
           "
           aria-label="Limpar campo de busca"
         >
-          <svg 
-            xmlns="http://www.w3.org/2000/svg" 
-            className="h-4 w-4" 
-            fill="none" 
-            viewBox="0 0 24 24" 
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4"
+            fill="none"
+            viewBox="0 0 24 24"
             stroke="currentColor"
           >
-            <path 
-              strokeLinecap="round" 
-              strokeLinejoin="round" 
-              strokeWidth={2} 
-              d="M6 18L18 6M6 6l12 12" 
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M6 18L18 6M6 6l12 12"
             />
           </svg>
         </button>
       )}
-      
+
       {/* Resultados da busca */}
       {searchResults.length > 0 && (
         <div className="absolute z-30 mt-1 w-full bg-gray-800 border border-gray-700 rounded-md shadow-lg max-h-60 overflow-y-auto">
           <ul className="py-1">
             {searchResults.map(({ char, index }) => (
-              <li 
+              <li
                 key={index}
                 onClick={() => handleSearchTerm(index)}
                 className={`
                   px-3 py-2 flex justify-between items-center
                   hover:bg-gray-700 cursor-pointer
-                  ${handleHighlight.asciiSearch === char ? 'bg-blue-600' : ''}
+                  ${handleHighlight.asciiSearch === char ? "bg-blue-600" : ""}
                 `}
               >
                 <span className="text-sm">{char}</span>
-                <span className="text-xs text-gray-400">
-                  Código: {index}
-                </span>
+                <span className="text-xs text-gray-400">Código: {index}</span>
               </li>
             ))}
           </ul>
