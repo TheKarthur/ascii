@@ -54,7 +54,7 @@ export const useAsciiTable = (asciiArray) => {
 
   // Função de busca memoizada
   const searchAscii = useCallback((term) => {
-    if (!term.trim()) {
+    if (term === "") {
       setSearchResults([]);
       return;
     }
@@ -68,7 +68,7 @@ export const useAsciiTable = (asciiArray) => {
         }
 
         // Busca por caractere
-        if (char.toLowerCase().includes(term.toLowerCase())) {
+        if (char.includes(term)) {
           return true;
         }
 
