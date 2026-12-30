@@ -1,8 +1,35 @@
-# React + Vite
+# Tabela ASCII Interativa
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplicação web desenvolvida em **React**, **Vite** e **Tailwind CSS** para consulta, busca e visualização interativa da tabela **ASCII**.
 
-Currently, two official plugins are available:
+## Acesso
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Demo ao vivo:** https://arthurpadilha.com/ascii/index.html
+
+## Funcionalidades
+
+- Visualização completa da tabela ASCII organizada por células (`AsciiCell` e `Table`).
+- Busca e filtragem rápida por caractere ou código (`AsciiSearch` e `AsciiInput`).
+
+## Tecnologias
+
+- React
+- Vite
+- Tailwind CSS
+
+## Como executar localmente
+
+```bash
+npm install
+npm run dev
+```
+
+Para gerar o build de produção:
+
+```bash
+npm run build
+```
+
+## Licença
+
+Distribuído sob a licença MIT. Consulte [`LICENSE`](./LICENSE) para mais informações.
